@@ -1,0 +1,43 @@
+{
+  "status": "Documentation template only; not consumed by scripts; null means unverified",
+  "intended_dataset": {
+    "start_year": 2015,
+    "end_year": 2024,
+    "grid_spacing_m": 250,
+    "dataset_doi": "10.11888/Atmos.tpdc.303471"
+  },
+  "production_run": {
+    "run_id": null,
+    "input_checksums": null,
+    "grid_crs_wkt": null,
+    "grid_transform": null,
+    "grid_shape": null,
+    "nodata": null,
+    "station_split_by_year": null,
+    "model_selection_rule": null,
+    "mgwr_function": null,
+    "mgwr_kernel": null,
+    "mgwr_bandwidths_by_month": null,
+    "ndvi_lag_code": null,
+    "gda_code": null,
+    "software_environment_exports": null,
+    "zero_annual_erosivity_rule": null,
+    "missing_day_policy": null
+  },
+  "parameters_observed_in_archived_erosivity_scripts": {
+    "rainfall_threshold_mm": 10,
+    "exponent": 1.7265,
+    "warm_months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "warm_alpha": 0.3937,
+    "cold_alpha": 0.3101,
+    "annual_slope": 0.8552,
+    "annual_intercept": 478.62
+  },
+  "provenance_note": "Observed script constants do not verify published run configuration or recalibrate the model."
+}

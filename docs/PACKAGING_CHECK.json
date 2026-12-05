@@ -1,0 +1,26 @@
+{
+  "archived_files": 25,
+  "python_ast_parse_passed": 22,
+  "r_scripts_not_executed": 3,
+  "imports_observed": [
+    "arcpy",
+    "datetime",
+    "geopandas",
+    "glob",
+    "matplotlib",
+    "mpl_toolkits",
+    "numpy",
+    "os",
+    "osgeo",
+    "pandas",
+    "rasterio",
+    "scipy",
+    "shapely",
+    "shutil",
+    "sklearn",
+    "statistics"
+  ],
+  "common_credential_patterns_detected": 0,
+  "complete_pipeline_executed": false,
+  "published_results_reproduced": false
+}
