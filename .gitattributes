@@ -1,4 +1,0 @@
-archive/original/** -text
-*.md text eol=lf
-*.json text eol=lf
-verify_archive.py text eol=lf
