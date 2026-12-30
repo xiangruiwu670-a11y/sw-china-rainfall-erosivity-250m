@@ -2,7 +2,7 @@ import pandas as pd
 import os
 
 # 设置存储Excel文件的路径
-folder_path = r"E:\站点数据\2015PRE\excel_outputs_day_erosion"  # 修改为你的Excel文件所在文件夹路径
+folder_path = r"data/stations/corrected"  # 修改为你的Excel文件所在文件夹路径
 
 # 创建一个空的DataFrame来存储所有站点的年侵蚀数据
 annual_erosion_data = pd.DataFrame()
@@ -16,12 +16,12 @@ for filename in os.listdir(folder_path):
         df = pd.read_excel(file_path)
 
         # 确保列名正确
-        if 'StationId' in df.columns and 'erosion' in df.columns:
+        if 'StationId' in df.columns and 'corrected_erosion' in df.columns:
             # 按照 StationId 累加 erosion 值
-            daily_sum = df.groupby('StationId', as_index=False)['erosion'].sum()
+            daily_sum = df.groupby('StationId', as_index=False)['corrected_erosion'].sum()
 
             # 提取第一个出现的经纬度信息（只保留 StationId 第一行的经纬度）
-            first_lon_lat = df[['StationId', 'Lon', 'Lat']].drop_duplicates(subset='StationId')
+            first_lon_lat = df[['StationId', 'Lon_daily', 'Lat_daily']].drop_duplicates(subset='StationId')
 
             # 将累加结果与经纬度合并
             daily_sum = pd.merge(daily_sum, first_lon_lat, on='StationId', how='left')
@@ -32,14 +32,14 @@ for filename in os.listdir(folder_path):
 # 对所有文件的结果再按 StationId 累加（跨文件）
 final_annual_erosion = annual_erosion_data.groupby('StationId', as_index=False).agg(
     {
-        'erosion': 'sum',  # 累加侵蚀力
-        'Lon': 'first',    # 保留第一个出现的经度
-        'Lat': 'first'     # 保留第一个出现的纬度
+        'corrected_erosion': 'sum',  # 累加侵蚀力
+        'Lon_daily': 'first',    # 保留第一个出现的经度
+        'Lat_daily': 'first'     # 保留第一个出现的纬度
     }
 )
 
 # 输出最终的结果到新的Excel文件
-output_file = r"E:\站点数据\2015PRE\excel_outputs_year_erosion\2015.xlsx"
+output_file = r"data/stations/annual_corrected/2022.xlsx"
 final_annual_erosion.to_excel(output_file, index=False)
 
 print(f"年侵蚀数据已保存到 {output_file}")

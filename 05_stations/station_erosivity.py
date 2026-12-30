@@ -66,11 +66,11 @@ def process_all_excel(excel_folder, output_folder, boundary_gdf):
         process_excel(excel_file, output_folder, boundary_gdf)
 
 # 示例用法
-input_excel_folder = r'E:\站点数据\2015PRE\excel_outputs_day'  # 替换为你的Excel文件所在文件夹路径
-output_excel_folder = r'E:\站点数据\2015PRE\excel_outputs_day_erosion'  # 替换为你想要保存输出Excel文件的文件夹路径
+input_excel_folder = r'data/stations/by_date'  # 替换为你的Excel文件所在文件夹路径
+output_excel_folder = r'data/stations/daily'  # 替换为你想要保存输出Excel文件的文件夹路径
 
 # 读取矢量边框
-boundary_shapefile = r"C:\Users\later\Desktop\boundary_wgs84\boundary_wgs84.shp"  # 替换为你的矢量边框文件路径
+boundary_shapefile = r"data/stations/boundary/area.shp"  # 替换为你的矢量边框文件路径
 boundary_gdf = gpd.read_file(boundary_shapefile)
 
 process_all_excel(input_excel_folder, output_excel_folder, boundary_gdf)

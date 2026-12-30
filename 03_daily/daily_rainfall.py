@@ -6,9 +6,9 @@ from arcpy.sa import *
 
 
 # 定义日数据、月数据和输出结果文件夹路径
-daily_data_folder = r'E:\2\2022'  # 替换为你的日数据文件夹路径,比例数据
-monthly_data_folder = r'E:\2022'  # 替换为你的月数据文件夹路径，降尺度后的月数据
-output_folder = r'E:\3\2022'  # 替换为你的输出结果文件夹路径
+daily_data_folder = r'data/daily_rainfall/daily_data_folder'  # 替换为你的日数据文件夹路径,比例数据
+monthly_data_folder = r'data/daily_rainfall/monthly_data_folder'  # 替换为你的月数据文件夹路径，降尺度后的月数据
+output_folder = r'data/daily_rainfall/output_folder'  # 替换为你的输出结果文件夹路径
 
 # 设置工作空间
 arcpy.env.workspace = daily_data_folder
@@ -26,7 +26,7 @@ monthly_files = arcpy.ListRasters("*", "TIF")
 print(monthly_files)
 
 # 设置工作空间回到默认
-arcpy.env.workspace = r'E:\1'  # 设置回到默认的工作空间路径
+arcpy.env.workspace = r'data/daily_rainfall/input_folder'  # 设置回到默认的工作空间路径
 
 # 遍历日数据文件
 for daily_file in daily_files:

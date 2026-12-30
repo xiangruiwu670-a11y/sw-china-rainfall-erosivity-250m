@@ -2,9 +2,9 @@ import os
 import pandas as pd
 
 # 文件夹路径设置
-daily_folder = r"E:\站点数据\2015PRE\excel_outputs_day_erosion"  # 存放每日数据文件的文件夹路径
-annual_file = r"E:\站点数据\2015PRE\excel_outputs_year_erosion\2015.xlsx"  # 年度数据文件路径
-output_folder = r"E:\站点数据\2015PRE\excel_outputs_day_erosion_correct"  # 修正后数据存放的文件夹路径
+daily_folder = r"data/stations/daily"  # 存放每日数据文件的文件夹路径
+annual_file = r"data/stations/annual/2022.xlsx"  # 年度数据文件路径
+output_folder = r"data/stations/corrected"  # 修正后数据存放的文件夹路径
 
 # 确保输出文件夹存在
 os.makedirs(output_folder, exist_ok=True)

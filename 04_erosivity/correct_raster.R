@@ -1,9 +1,9 @@
 library(terra)
 
 # 输入文件夹路径
-input_folder <- r"(C:\Users\later\Desktop\GPM侵蚀力计算\2020\日侵蚀力)"  # 每日 TIF 文件所在路径
-total_erosion_tif <- r"(C:\Users\later\Desktop\GPM侵蚀力计算\2020\年侵蚀力\2020.tif)"  # 总侵蚀 TIF 文件路径
-output_folder <- r"(C:\Users\later\Desktop\GPM侵蚀力计算\2020\校正日侵蚀力)"  # 输出文件路径
+input_folder <- "data/grid/raw"  # 每日 TIF 文件所在路径
+total_erosion_tif <- "data/grid/annual/2022.tif"  # 总侵蚀 TIF 文件路径
+output_folder <- "data/grid/corrected"  # 输出文件路径
 
 # 确保输出文件夹存在
 if (!dir.exists(output_folder)) {
@@ -24,25 +24,25 @@ for (tif_file in tif_files) {
   daily_raster <- rast(tif_file)
   daily_data <- values(daily_raster)
   daily_nodata <- NAflag(daily_raster)
-  
+
   # 创建掩膜，用于处理无效值
   mask <- is.na(daily_data) | is.na(total_erosion_data)
-  
+
   # 应用修正公式：yi = 0.8552 * xi + 478.62 * (xi / x)
   corrected_data <- rep(NA_real_, length(daily_data))
   corrected_data[!mask] <- 0.8552 * daily_data[!mask] + 478.62 * (daily_data[!mask] / total_erosion_data[!mask])
-  
+
   # 创建修正后的栅格对象
   corrected_raster <- setValues(daily_raster, corrected_data)
-  
+
   # 设置无效值
   NAflag(corrected_raster) <- daily_nodata
-  
+
   # 构建输出文件路径
   output_path <- file.path(output_folder, basename(tif_file))
-  
+
   # 保存修正后的 TIF 文件
   writeRaster(corrected_raster, output_path, overwrite = TRUE)
-  
+
   cat("文件", basename(tif_file), "修正完成，保存至", output_path, "\n")
 }

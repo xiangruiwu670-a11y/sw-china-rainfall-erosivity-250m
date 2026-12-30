@@ -3,13 +3,13 @@ import numpy as np
 import rasterio
 
 # 假设你的日数据和月数据所在文件夹路径
-daily_data_folder = r'F:\数据处理2023\Process_2023\GPM_withCRS'  # 替换为你的日数据文件夹路径
-monthly_data_folder = r'F:\数据处理2023\Process_2023\GPM_withCRS_monthly'  # 替换为你的月数据文件夹路径
-output_folder = r'F:\数据处理2023\downing\bi'  # 替换为你的输出结果文件夹路径
+daily_data_folder = r'data/daily_fraction/daily_data_folder'  # 替换为你的日数据文件夹路径
+monthly_data_folder = r'data/daily_fraction/monthly_data_folder'  # 替换为你的月数据文件夹路径
+output_folder = r'data/daily_fraction/output_folder'  # 替换为你的输出结果文件夹路径
 
 # 获取日数据文件和月数据文件列表
 daily_files = [filename for filename in os.listdir(daily_data_folder) if filename.endswith('.tif')]
-monthly_files = [filename for filename in os.listdir(monthly_data_folder) if filename.endswith('Monthly.tif')]
+monthly_files = [filename for filename in os.listdir(monthly_data_folder) if filename.endswith('Monthly_Rainfall.tif')]
 print(daily_files)
 print(monthly_files)
 

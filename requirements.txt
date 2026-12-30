@@ -1,0 +1,15 @@
+# Python packages inferred from imports and spreadsheet formats.
+# ArcPy and Spatial Analyst require an Esri environment.
+# GDAL must match the active Python environment.
+numpy
+pandas
+openpyxl
+xlrd
+GDAL
+rasterio
+geopandas
+shapely
+scipy
+scikit-learn
+
+tqdm
